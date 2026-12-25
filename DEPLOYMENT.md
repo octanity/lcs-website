@@ -34,7 +34,7 @@ In your GitHub repository:
 - Go to **Actions → Deploy Lahug Christian School to Hostinger → Run workflow**.
 
 GitHub Actions will:
-1. Run `npm ci` and `npm run build` to produce `./dist/` (including `public/.htaccess` and generated images).
+1. Run `npm ci` (or `npm install` when no lock file is present) and `npm run build` to produce `./dist/` (including `public/.htaccess`, `logo.png`, `qrcode.png`, and generated images).
 2. Upload changed files to Hostinger over FTPS (port `21`) via `SamKirkland/FTP-Deploy-Action@v4.3.5`.
 
 ### Troubleshooting FTPS vs FTP
