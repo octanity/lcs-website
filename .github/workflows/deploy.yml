@@ -1,0 +1,52 @@
+name: Deploy Lahug Christian School to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build Static Site & Sync via FTPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static production bundle
+        run: npm run build
+
+      - name: Deploy dist/ to Hostinger via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          # Uses explicit FTPS (TLS). If your Hostinger account requires plain FTP,
+          # change protocol below from "ftps" to "ftp".
+          protocol: ftps
+          local-dir: ./dist/
+          # Set FTP_SERVER_DIR secret to your exact Hostinger document root
+          # (e.g., /public_html/ or /public_html/lahugchristianschool/ or /).
+          server-dir: ${{ secrets.FTP_SERVER_DIR || '/public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .env*

@@ -1,0 +1,6 @@
+{
+  "name": "Lahug Christian School",
+  "description": "Official static website for Lahug Christian School Inc. in Lahug, Cebu City — featuring Kindergarten and Elementary academic programs, admissions guidance, faculty directory, school news, campus gallery, parent inquiry form, and Hostinger GitHub Actions deployment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

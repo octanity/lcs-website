@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF7F1;
+  --color-parchment: #F2ECE1;
+  --color-limestone: #DCD4E4;
+  --color-brand: #5B3C91;
+  --color-brand-deep: #3D2566;
+  --color-brand-soft: #4A2F79;
+  --color-brand-tint: #F4F0F9;
+  --color-gold: #B88D14;
+  --color-gold-dark: #8F6B0B;
+  --color-gold-bright: #FFD700;
+  --color-gold-light: #F3D97E;
+  --color-ink: #1F1B24;
+  --color-stone: #5B5463;
+  --color-stone-light: #766E7F;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #FAF7F1;
+  --surface-subtle: #F2ECE1;
+  --surface-brand: #5B3C91;
+  --surface-brand-deep: #3D2566;
+  --border-hairline: #DCD4E4;
+  --ink-primary: #1F1B24;
+  --ink-muted: #5B5463;
+  --accent-gold: #B88D14;
+  --accent-gold-dark: #8F6B0B;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  scroll-padding-top: 5rem;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
